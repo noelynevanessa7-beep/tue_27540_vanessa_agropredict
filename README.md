@@ -1,27 +1,69 @@
-# AGRO-PREDICT
+# AGRO-PREDICT SYSTEM 
+Category: Agriculture
+Student Name: Kalaki Noelyn Vanessa
+Student ID: 27540
 
-Comprehensive agricultural data prediction and monitoring repository developed for the AGRO-PREDICT project. This repository contains database schema, ETL scripts, PL/SQL packages, analytics queries, documentation, and dashboards for measuring KPIs and producing monitoring reports.
-
----
 
 ## Table of Contents
 - Project Overview
+- Problem Statement
+- Key Objectives 
 - Architecture & Components
+- Innovation & Improvements
 - Repository Structure
 - Getting Started
-- Database Setup
-- PL/SQL Packages
-- Scripts and Queries
-- Testing
-- Deployment & Auditing
+- Documentation
+- Screenshots
+- Database Objects
+- Business Intelligence
 - Contributing
 
 
 ## Project Overview
 
-AGRO-PREDICT is a data-driven solution to ingest, process, store, and analyze agricultural data for predictive analytics and operational monitoring. The system centralizes data within an Oracle database and exposes analytic queries and dashboards for end-users.
+AGRO-PREDICT is a data-driven solution to ingest, process, store, and analyze agricultural data for predictive analytics and operational monitoring. The system centralizes data within an Oracle database and exposes analytic queries and dashboards for end-users. It also helps farmers, agronomists, and agricultural planners make accurate, data-driven crop yield predictions. 
 
-Goals:
+The system integrates multiple agricultural data sources including:
+
+Soil nutrient analysis
+Weather conditions
+Crop characteristics
+Field properties
+Historical and predicted yield data  
+
+## Problem Statement
+
+Farmers and agricultural planners often face uncertainty when predicting crop yields due to:
+
+Variability in soil fertility
+Unpredictable weather patterns
+Limited historical data analysis
+Manual planning and estimation errors
+
+These challenges lead to poor resource allocation, reduced yields, financial losses, and inefficient land usage.
+
+AgroPredict addresses these issues by providing automated yield predictions, performance analysis, and resource planning insights using structured agricultural data and advanced database analytics.
+
+## Key Objectives
+
+Analyze Agricultural Data
+- Combine soil, weather, crop, and field data for comprehensive analysis
+
+Predict Crop Yields
+- Generate reliable yield predictions using historical and environmental data
+
+Enable Data-Driven Decisions
+- Support farmers and planners with factual insights instead of assumptions
+
+Optimize Resource Planning
+- Assist in fertilizer, water, and cost planning
+
+Ensure Traceability
+- Maintain complete audit logs for system operations
+
+Support Scalability
+- Design a modular architecture for future enhancements  
+
 - Provide a robust schema for agronomic observations and predictions
 - Implement stored procedures and packages for transformation and validation
 - Enable auditing, restriction rules, and triggers to ensure data integrity
@@ -39,11 +81,46 @@ Goals:
 
 Top-level layout (important files and directories):
 
-- `database/scripts/` - SQL scripts for schema, inserts, triggers, auditing, rules, and tests.
-- `plsql-packages/` - PL/SQL package specification and body (`agro_predict_pkg.pks`, `agro_predict_pkg.pkb`).
-- `queries/` - Reusable SQL queries for analytics and audit.
-- `documentation/` - Architecture, design, and presentation materials.
-- `business_intelligence/` - BI requirements, dashboards and KPI definitions.
+```
+tue27540_vanessa_AGROPREDICT/
+|
+├─ business_intelligence/
+│  ├─ bi_requirements.md
+│  ├─ dashboards.md
+│  ├─ kpi_definitions.md
+│  └─ mockup_images/
+├─ database/
+│  └─ scripts/
+│     ├─ create.sql
+│     ├─ generate_sample_data.sql
+│     ├─ insert.sql
+│     ├─ Phase6_cursors.sql
+│     ├─ Phase6_functions.sql
+│     ├─ Phase6_packages.sql
+│     ├─ Phase7_auditing.sql
+│     ├─ Phase7_restriction_rule.sql
+│     ├─ Phase7_testing.sql
+│     ├─ Phase7_tests.sql
+│     ├─ Phase7_triggers.sql
+│     └─ tests.sql
+├─ plsql-packages/
+│  ├─ agro_predict_pkg.pkb
+│  └─ agro_predict_pkg.pks
+├─ queries/
+│  ├─ analytics_queries.sql
+│  ├─ audit_queries.sql
+│  └─ data_retrieval.sql
+├─ documentation/
+│  ├─ architecture.md
+│  ├─ data_dictionary.md
+│  ├─ design_decisions.md
+│  ├─ Phase1_problem_statement.md
+│  └─ presentation/
+│     └─ AGRO-PREDICT_presentation.md
+└─ screenshots/
+
+
+```
 
 ## Getting Started
 
@@ -77,7 +154,7 @@ cd AGRO-PREDICT
 @plsql-packages/agro_predict_pkg.pkb
 ```
 
-## Database Setup
+Database Setup
 
 - `create.sql` - primary DDL for tables, constraints, sequences, and indexes.
 - `insert.sql` - seed and sample data to facilitate testing.
@@ -88,31 +165,31 @@ Notes:
 - Review sequences and grants before running in a shared environment.
 - Back up existing schemas if running against a live database.
 
-## PL/SQL Packages
+ PL/SQL Packages
 
 The `plsql-packages` directory contains `agro_predict_pkg` specification and body which implement core business logic such as data validation, scoring, prediction orchestration, and helper utilities.
 
 To compile, use your database client to run the `.pks` followed by the `.pkb` file. Check compilation errors via `USER_ERRORS` or your IDE's errors pane.
 
-## Scripts and Queries
+ Scripts and Queries
 
 - `queries/analytics_queries.sql` - analytical queries used by dashboards and KPIs.
 - `queries/audit_queries.sql` - queries to review audit trails and trigger logs.
 - `database/scripts/Phase6_*.sql` - helper procedures, functions and packages used in earlier phases.
 
-## Testing
+Testing
 
 - `database/scripts/tests.sql` contains sample test cases and validation queries to verify integrity and business logic.
 - Run the provided tests in a non-production environment.
 
-## Deployment & Auditing
+ Deployment & Auditing
 
 Deployment steps vary by environment but typically include running DDL, seeding data, compiling packages, and enabling scheduled jobs.
 
 Auditing:
 - Triggers and auditing procedures log data changes and access; see `Phase7_auditing.sql` and `Phase7_triggers.sql`.
 
-Phase VII — Restriction Rules & Tests:
+
 
 - Purpose: The project implements a mandatory Phase VII restriction rule that blocks DML (INSERT/UPDATE/DELETE)
 	on core tables during weekdays (Monday–Friday) and on public holidays listed in the `public_holidays` table
@@ -153,6 +230,124 @@ SELECT * FROM audit_log WHERE table_name IN ('FIELDS','CROPS','SOIL_SAMPLES','WE
 	- The restriction checks `SYSDATE`; to test weekend behavior, run the same tests on a Saturday or Sunday, or temporarily remove the holiday row.
 	- Triggers are best-effort for auditing; the `log_audit` procedure swallows exceptions to avoid blocking business logic.
 
+## Documentation
+Database Documentation
+
+   Data Dictionary – Detailed table and column definitions
+   Schema Design – Logical and physical schema
+   Architecture Overview – System components and data flow
+
+Query Scripts
+   Data Retrieval Queries
+   Analytical Queries
+   Audit Queries
+
+## Screenshots 
+Database Creation
+![alt text
+](<screenshots/database creation.PNG>)
+
+Tablespace Configuration
+![
+](<screenshots/tablespace configuration.PNG>)
+
+Alter Table
+![
+](<screenshots/alter table.PNG>)
+
+ER Diagram 
+![
+](screenshots/erdiagram.PNG)
+
+Process Flow Diagram
+![
+](<screenshots/business model.PNG>)
+
+Procedures & Triggers
+![
+](<screenshots/procedures 1.PNG>)
+![
+](<screenshots/procedures 2.PNG>)
+![
+](screenshots/procedures.PNG) 
+
+![
+](screenshots/triggers.PNG)
+
+Test Results 
+![
+](<screenshots/tests 1.PNG>)
+
+![
+](screenshots/tests.PNG)
+
+
+
+## Database Objects
+
+Tables
+
+   CROPS – Crop types and agronomic characteristics
+   FIELDS – Agricultural field information
+   SOIL_SAMPLES – Soil nutrient analysis results
+   WEATHER – Weather measurements per field
+   PREDICTED_YIELDS – System-generated yield predictions
+   ACTUAL_YIELDS – Recorded harvest results
+   RESOURCE_PLAN – Fertilizer and water planning
+   AUDIT_LOG – System operation tracking 
+
+
+![
+](<screenshots/Actual_yields table.PNG>)
+
+![
+](<screenshots/audit_logs table.PNG>)
+
+![
+](<screenshots/Crops table.PNG>)
+
+![
+](<screenshots/fields table.PNG>)
+
+![
+](<screenshots/predicted_yields table.PNG>)
+
+![
+](<screenshots/public_holidays table.PNG>)
+
+![
+](<screenshots/resource_plan table.PNG>)
+
+![
+](<screenshots/soil_samples table.PNG>)
+
+![
+](<screenshots/weather table.PNG>)
+
+
+Packages
+![
+](screenshots/packages.PNG)
+
+Functions
+![
+](screenshots/functions.PNG)
+ 
+
+## Business Intelligence
+
+BI Requirements
+
+   Yield trends by crop and field
+   Prediction accuracy analysis
+   Resource utilization efficiency
+
+Key Performance Indicators (KPIs)
+
+   Average predicted vs actual yield variance
+   Yield growth rate per crop
+   Resource cost efficiency
+   Prediction confidence score trends
 
 ## Contributing
 
@@ -160,5 +355,6 @@ Please open issues or pull requests for improvements. Include the following in c
 - A clear description of the change
 - Related SQL scripts or PL/SQL code
 - Tests demonstrating the change
+
 
 
