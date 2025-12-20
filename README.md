@@ -1,7 +1,8 @@
 # AGRO-PREDICT SYSTEM 
-Category: Agriculture
-Student Name: Kalaki Noelyn Vanessa
-Student ID: 27540
+
+#Category: Agriculture
+#Student Name: Kalaki Noelyn Vanessa
+#Student ID: 27540
 
 
 ## Table of Contents
@@ -244,26 +245,32 @@ Query Scripts
 
 ## Screenshots 
 Database Creation
+
 ![alt text
 ](<screenshots/database creation.PNG>)
 
 Tablespace Configuration
+
 ![
 ](<screenshots/tablespace configuration.PNG>)
 
 Alter Table
+
 ![
 ](<screenshots/alter table.PNG>)
 
 ER Diagram 
+
 ![
 ](screenshots/erdiagram.PNG)
 
 Process Flow Diagram
+
 ![
 ](<screenshots/business model.PNG>)
 
 Procedures & Triggers
+
 ![
 ](<screenshots/procedures 1.PNG>)
 ![
@@ -275,6 +282,7 @@ Procedures & Triggers
 ](screenshots/triggers.PNG)
 
 Test Results 
+
 ![
 ](<screenshots/tests 1.PNG>)
 
@@ -326,10 +334,12 @@ Tables
 
 
 Packages
+
 ![
 ](screenshots/packages.PNG)
 
 Functions
+
 ![
 ](screenshots/functions.PNG)
  
