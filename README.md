@@ -1,24 +1,23 @@
 # AGRO-PREDICT SYSTEM 
 
-#Category: Agriculture
-#Student Name: Kalaki Noelyn Vanessa
-#Student ID: 27540
+**Category:** Agriculture
+**Student Name:** Kalaki Noelyn Vanessa
+**Student ID:** 27540
 
 
 
 ## Table of Contents
-- Project Overview
-- Problem Statement
-- Key Objectives 
-- Architecture & Components
-- Innovation & Improvements
-- Repository Structure
-- Getting Started
-- Documentation
-- Screenshots
-- Database Objects
-- Business Intelligence
-- Contributing
+- [Project Overview](#project-overview)
+- [Problem Statement](#problem-statement)
+- [Key Objectives](#key-objectives) 
+- [Architecture & Components](#architecture--components)
+- [Repository Structure](#repository-structure)
+- [Getting Started](#getting-started)
+- [Documentation](#documentation)
+- [Screenshots](#screenshots)
+- [Database Objects](#database-objects)
+- [Business Intelligence](#business-intelligence)
+- [Contributing](#contributing)
 
 
 ## Project Overview
